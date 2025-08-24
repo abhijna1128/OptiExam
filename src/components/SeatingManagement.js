@@ -1,586 +1,502 @@
-//with page havinh json format outpt
-/*import React, { useState } from 'react';
-import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import { useParams } from 'react-router-dom';
-import axios from 'axios'; // Import Axios for HTTP requests
-
-const SeatingManagement = () => {
-  const { examType } = useParams();  // Get exam type from the URL
-  const [classroomNumber, setClassroomNumber] = useState('');
-  const [branch1, setBranch1] = useState('');
-  const [subject1, setSubject1] = useState('');
-  const [startingUSN1, setStartingUSN1] = useState('');
-  const [branch2, setBranch2] = useState('');
-  const [subject2, setSubject2] = useState('');
-  const [startingUSN2, setStartingUSN2] = useState('');
-  const [rows, setRows] = useState('');
-  const [columns, setColumns] = useState('');
-  const [seatType, setSeatType] = useState('');
-  const [response, setResponse] = useState(null); // To hold the response from the backend
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Prepare the data to be sent
-    const requestData = {
-      examType, 
-      classroomNumber, 
-      branch1, 
-      subject1, 
-      startingUSN1, 
-      branch2, 
-      subject2, 
-      startingUSN2, 
-      rows, 
-      columns, 
-      seatType
-    };
-
-    try {
-      // Send POST request to the backend
-      const res = await axios.post('http://localhost:3000/api/seating/allocate-seats', requestData);
-
-      // Store the response data in the state to display on the frontend
-      setResponse(res.data);
-    } catch (error) {
-      console.error('Error sending data to backend:', error);
-    }
-  
-  try {
-    const response = await axios.post('http://localhost:3000/api/seating/allocate-seats', requestData);
-    console.log(response.data.message); // Show success message
-} catch (error) {
-    console.error('Error storing seating data:', error);
-}
-};
-
-  return (
-    <Container>
-      <Row className="mt-4">
-        <Col>
-          <h4>{examType === 'internal' ? 'Internal Exam' : 'Semester End Exam'} Seating Management</h4>
-          <Form onSubmit={handleSubmit}>
-            {/* Form fields as before }
-            <Form.Group controlId="classroomNumber">
-              <Form.Label>Classroom Number</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={classroomNumber} 
-                onChange={(e) => setClassroomNumber(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="branch1">
-              <Form.Label>Branch 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={branch1} 
-                onChange={(e) => setBranch1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="subject1">
-              <Form.Label>Subject 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={subject1} 
-                onChange={(e) => setSubject1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="startingUSN1">
-              <Form.Label>Starting USN 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={startingUSN1} 
-                onChange={(e) => setStartingUSN1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="branch2">
-              <Form.Label>Branch 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={branch2} 
-                onChange={(e) => setBranch2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="subject2">
-              <Form.Label>Subject 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={subject2} 
-                onChange={(e) => setSubject2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="startingUSN2">
-              <Form.Label>Starting USN 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={startingUSN2} 
-                onChange={(e) => setStartingUSN2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="rows">
-              <Form.Label>Rows</Form.Label>
-              <Form.Control 
-                type="number" 
-                value={rows} 
-                onChange={(e) => setRows(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="columns">
-              <Form.Label>Columns</Form.Label>
-              <Form.Control 
-                type="number" 
-                value={columns} 
-                onChange={(e) => setColumns(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="seatType">
-              <Form.Label>Seat Type</Form.Label>
-              <Form.Control 
-                as="select" 
-                value={seatType} 
-                onChange={(e) => setSeatType(e.target.value)} 
-                required
-              >
-                <option value="3-seater">3-Seater</option>
-                <option value="5-seater">5-Seater</option>
-              </Form.Control>
-            </Form.Group>
-
-            <Button type="submit" variant="success">
-              Submit
-            </Button>
-          </Form>
-
-          {/* Display response from backend }
-          {response && (
-            <div className="mt-4">
-              <h5>Seating Arrangement Response</h5>
-              <pre>{JSON.stringify(response, null, 2)}</pre>
-            </div>
-          )}
-        </Col>
-      </Row>
-    </Container>
-  );
-};
-
-export default SeatingManagement;*/
-
-//with next page for table
-/*import React, { useState } from 'react';
-import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import { useParams } from 'react-router-dom';
-import axios from 'axios'; // Import Axios for HTTP requests
-import { useNavigate } from 'react-router-dom';
-
-
-const SeatingManagement = () => { // Get exam type from the URL
-  const navigate = useNavigate(); 
-  const { examType } = useParams();  // Get exam type from the URL
-  const [classroomNumber, setClassroomNumber] = useState('');
-  const [branch1, setBranch1] = useState('');
-  const [subject1, setSubject1] = useState('');
-  const [startingUSN1, setStartingUSN1] = useState('');
-  const [branch2, setBranch2] = useState('');
-  const [subject2, setSubject2] = useState('');
-  const [startingUSN2, setStartingUSN2] = useState('');
-  const [rows, setRows] = useState('');
-  const [columns, setColumns] = useState('');
-  const [seatType, setSeatType] = useState('');
-  const [response, setResponse] = useState(null); // To hold the response from the backend
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Prepare the data to be sent
-    const requestData = {
-      examType, 
-      classroomNumber, 
-      branch1, 
-      subject1, 
-      startingUSN1, 
-      branch2, 
-      subject2, 
-      startingUSN2, 
-      rows, 
-      columns, 
-      seatType
-    };
-
-    try {
-      // Send POST request to the backend
-      const res = await axios.post('http://localhost:3000/api/seating/allocate-seats', requestData);
-
-      // Store the response data in the state to display on the frontend
-      setResponse(res.data);
-    } catch (error) {
-      console.error('Error sending data to backend:', error);
-    }
-  
-
-  try {
-    // Send POST request to store data in the database
-    await axios.post('http://localhost:3000/api/seating/allocate-seats', requestData);
-
-    // Redirect to the seating table page
-    navigate('/seating-table');
-  } catch (error) {
-    console.error('Error sending data to backend:', error);
-  }
-};
-
-
-  return (
-    <Container>
-      <Row className="mt-4">
-        <Col>
-          <h4>{examType === 'internal' ? 'Internal Exam' : 'Semester End Exam'} Seating Management</h4>
-          <Form onSubmit={handleSubmit}>
-            {/* Form fields as before }
-            <Form.Group controlId="classroomNumber">
-              <Form.Label>Classroom Number</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={classroomNumber} 
-                onChange={(e) => setClassroomNumber(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="branch1">
-              <Form.Label>Branch 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={branch1} 
-                onChange={(e) => setBranch1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="subject1">
-              <Form.Label>Subject 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={subject1} 
-                onChange={(e) => setSubject1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="startingUSN1">
-              <Form.Label>Starting USN 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={startingUSN1} 
-                onChange={(e) => setStartingUSN1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="branch2">
-              <Form.Label>Branch 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={branch2} 
-                onChange={(e) => setBranch2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="subject2">
-              <Form.Label>Subject 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={subject2} 
-                onChange={(e) => setSubject2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="startingUSN2">
-              <Form.Label>Starting USN 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={startingUSN2} 
-                onChange={(e) => setStartingUSN2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="rows">
-              <Form.Label>Rows</Form.Label>
-              <Form.Control 
-                type="number" 
-                value={rows} 
-                onChange={(e) => setRows(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="columns">
-              <Form.Label>Columns</Form.Label>
-              <Form.Control 
-                type="number" 
-                value={columns} 
-                onChange={(e) => setColumns(e.target.value)} 
-                required 
-              />
-            </Form.Group>
-
-            <Form.Group controlId="seatType">
-              <Form.Label>Seat Type</Form.Label>
-              <Form.Control 
-                as="select" 
-                value={seatType} 
-                onChange={(e) => setSeatType(e.target.value)} 
-                required
-              >
-                <option value="3-seater">3-Seater</option>
-                <option value="5-seater">5-Seater</option>
-              </Form.Control>
-            </Form.Group>
-
-            <Button type="submit" variant="success">
-              Submit
-            </Button>
-          </Form>
-
-          {/* Display response from backend*}
-          {response && (
-            <div className="mt-4">
-              <h5>Seating Arrangement Response</h5>
-              <pre>{JSON.stringify(response, null, 2)}</pre>
-            </div>
-          )}
-        </Col>
-      </Row>
-    </Container>
-  );
-};
-
-export default SeatingManagement;*/
-
-//with table format in tha same page
-import React, { useState } from 'react';
-import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import { useParams } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Container, Row, Col, Form, Button, Alert, Spinner, Tabs, Tab, Card, Badge, Table } from 'react-bootstrap';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useExamData } from '../context/ExamDataContext';
+import ToastNotification from './ToastNotification';
+import LoadingSpinner from './LoadingSpinner';
+import ThemeToggle from './ThemeToggle';
+import InteractiveSeatingMap from './InteractiveSeatingMap';
+import DashboardStats from './DashboardStats';
 import axios from 'axios';
 
 const SeatingManagement = () => {
-  const { examType } = useParams();  // Get exam type from the URL
-  const [classroomNumber, setClassroomNumber] = useState('');
-  const [branch1, setBranch1] = useState('');
-  const [subject1, setSubject1] = useState('');
-  const [startingUSN1, setStartingUSN1] = useState('');
-  const [branch2, setBranch2] = useState('');
-  const [subject2, setSubject2] = useState('');
-  const [startingUSN2, setStartingUSN2] = useState('');
-  const [rows, setRows] = useState('');
-  const [columns, setColumns] = useState('');
-  const [seatType, setSeatType] = useState('');
-  const [response, setResponse] = useState(null); // To hold the response from the backend
+  const { examType } = useParams();
+  const navigate = useNavigate();
+  const { examData, updateExamData } = useExamData();
+  
+  const [formData, setFormData] = useState({
+    classroomNumber: examData.classroomNumber || '',
+    subject1: examData.subject1 || '',
+    subject2: examData.subject2 || '',
+    rows: examData.rows || '',
+    columns: examData.columns || '',
+    seatType: examData.seatType || '3-seater'
+  });
+  
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [response, setResponse] = useState(null);
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastType, setToastType] = useState('info');
+  const [activeTab, setActiveTab] = useState('form');
+  const [subjects, setSubjects] = useState([]);
+  const [students, setStudents] = useState([]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  useEffect(() => {
+    console.log(`Managing seating for ${examType} exam`);
+    fetchSubjects();
+  }, [examType]);
 
-    // Prepare the data to be sent
-    const requestData = {
-      examType, 
-      classroomNumber, 
-      branch1, 
-      subject1, 
-      startingUSN1, 
-      branch2, 
-      subject2, 
-      startingUSN2, 
-      rows, 
-      columns, 
-      seatType
-    };
-
+  const fetchSubjects = async () => {
     try {
-      // Send POST request to the backend
-      const res = await axios.post('http://localhost:3000/api/seating/allocate-seats', requestData);
-      
-      // Log the full response to understand the structure
-      console.log("Response data:", res.data);
-      
-      // Store the response data in the state to display on the frontend
-      setResponse(res.data);
+      const res = await axios.get('http://localhost:3000/api/seating/subjects');
+      if (res.data.success) {
+        setSubjects(res.data.subjects);
+      }
     } catch (error) {
-      console.error('Error sending data to backend:', error);
+      console.error('Error fetching subjects:', error);
     }
   };
 
-  return (
-    <Container>
-      <Row className="mt-4">
-        <Col>
-          <h4>{examType === 'internal' ? 'Internal Exam' : 'Semester End Exam'} Seating Management</h4>
-          <Form onSubmit={handleSubmit}>
-            {/* Form fields as before*/ }
-            <Form.Group controlId="classroomNumber">
-              <Form.Label>Classroom Number</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={classroomNumber} 
-                onChange={(e) => setClassroomNumber(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+  const fetchStudents = async (subjectCode) => {
+    try {
+      const res = await axios.get(`http://localhost:3000/api/seating/students?subject_code=${subjectCode}`);
+      if (res.data.success) {
+        setStudents(res.data.students);
+      }
+    } catch (error) {
+      console.error('Error fetching students:', error);
+    }
+  };
 
-            <Form.Group controlId="branch1">
-              <Form.Label>Branch 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={branch1} 
-                onChange={(e) => setBranch1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
 
-            <Form.Group controlId="subject1">
-              <Form.Label>Subject 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={subject1} 
-                onChange={(e) => setSubject1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+    // Fetch students when subject changes
+    if (name === 'subject1' && value) {
+      fetchStudents(value);
+    }
+  };
 
-            <Form.Group controlId="startingUSN1">
-              <Form.Label>Starting USN 1</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={startingUSN1} 
-                onChange={(e) => setStartingUSN1(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+  const showNotification = (message, type = 'info') => {
+    setToastMessage(message);
+    setToastType(type);
+    setShowToast(true);
+  };
 
-            <Form.Group controlId="branch2">
-              <Form.Label>Branch 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={branch2} 
-                onChange={(e) => setBranch2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+    setSuccess('');
 
-            <Form.Group controlId="subject2">
-              <Form.Label>Subject 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={subject2} 
-                onChange={(e) => setSubject2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+    const requestData = {
+      examType,
+      ...formData
+    };
 
-            <Form.Group controlId="startingUSN2">
-              <Form.Label>Starting USN 2</Form.Label>
-              <Form.Control 
-                type="text" 
-                value={startingUSN2} 
-                onChange={(e) => setStartingUSN2(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+    try {
+      // Use the real backend API
+      const res = await axios.post('http://localhost:3000/api/seating/allocate-seats', requestData);
+      
+      if (res.data.success) {
+        setResponse(res.data);
+        setSuccess('Smart seating arrangement generated successfully!');
+        showNotification('Smart seating arrangement generated successfully!', 'success');
+        
+        // Store the data in context for use in seating arrangement page
+        updateExamData({
+          examType,
+          ...formData,
+          seatingArrangement: res.data.flatSeatingData || [],
+          examDate: new Date().toLocaleDateString(),
+          examTime: new Date().toLocaleTimeString(),
+          block: 'First Floor' // You can make this dynamic
+        });
+      } else {
+        setError(res.data.message || 'Failed to generate seating arrangement');
+        showNotification(res.data.message || 'Failed to generate seating arrangement', 'error');
+      }
+      
+    } catch (error) {
+      console.error('Error sending data to backend:', error);
+      const errorMessage = error.response?.data?.message || 'Failed to generate seating arrangement. Please try again.';
+      setError(errorMessage);
+      showNotification(errorMessage, 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-            <Form.Group controlId="rows">
-              <Form.Label>Rows</Form.Label>
-              <Form.Control 
-                type="number" 
-                value={rows} 
-                onChange={(e) => setRows(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+  const handlePrintGrid = () => {
+    if (!response) {
+      setError('Please generate seating arrangement first before printing.');
+      showNotification('Please generate seating arrangement first before printing.', 'warning');
+      return;
+    }
+    navigate('/seating-arrangement');
+  };
 
-            <Form.Group controlId="columns">
-              <Form.Label>Columns</Form.Label>
-              <Form.Control 
-                type="number" 
-                value={columns} 
-                onChange={(e) => setColumns(e.target.value)} 
-                required 
-              />
-            </Form.Group>
+  const handleSeatUpdate = (updatedSeats) => {
+    // Update the context with new seating data
+    updateExamData({
+      ...examData,
+      seatingArrangement: updatedSeats
+    });
+    showNotification('Seating arrangement updated!', 'success');
+  };
 
-            <Form.Group controlId="seatType">
-              <Form.Label>Seat Type</Form.Label>
-              <Form.Control 
-                as="select" 
-                value={seatType} 
-                onChange={(e) => setSeatType(e.target.value)} 
-                required
-              >
-                <option value="3-seater">3-Seater</option>
-                <option value="5-seater">5-Seater</option>
-              </Form.Control>
-            </Form.Group>
+  const handleReset = () => {
+    setFormData({
+      classroomNumber: '',
+      subject1: '',
+      subject2: '',
+      rows: '',
+      columns: '',
+      seatType: '3-seater'
+    });
+    setResponse(null);
+    setError('');
+    setSuccess('');
+    setStudents([]);
+    showNotification('Form reset successfully!', 'info');
+  };
 
-            <Button type="submit" variant="success">
-              Submit
-            </Button>
-          </Form>
+  const exportToCSV = () => {
+    if (!response || !response.flatSeatingData) {
+      showNotification('No data to export!', 'warning');
+      return;
+    }
 
-          {/* Display response from backend */}
-          {response && (
-            <div className="mt-4">
-              <h5>Seating Arrangement Response</h5>
-              {/* Log the full response to check its structure */}
-              <pre>{JSON.stringify(response, null, 2)}</pre>
+    const csvData = [
+      ['Seat Number', 'USN', 'Student Name', 'Branch', 'Subject Code', 'Subject Name', 'Bench Number', 'Position', 'Row', 'Column'],
+      ...response.flatSeatingData.map(seat => [
+        seat.sn,
+        seat.usn,
+        seat.studentName,
+        seat.branch,
+        seat.subjectCode,
+        seat.subjectName,
+        seat.benchNumber,
+        seat.position,
+        seat.rowPosition,
+        seat.columnPosition
+      ])
+    ];
 
-              {/* Check if seatingArrangement exists and is an array */}
-              {response.seatingData && Array.isArray(response.seatingData.seatingArrangement) && (
-                <table className="table table-striped">
-                  <thead>
-                    <tr>
-                      <th>Seat</th>
-                      <th>Student 1 (USN)</th>
-                      <th>Student 2 (USN)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {response.seatingData.seatingArrangement.map((arrangement, index) => (
-                      <tr key={index}>
-                        <td>{index + 1}</td>
-                        <td>{arrangement[0]?.usn || 'N/A'}</td>
-                        <td>{arrangement[1]?.usn || 'N/A'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              {/* Display a message if seating arrangement is not in expected format */}
-              {!Array.isArray(response.seatingData?.seatingArrangement) && (
-                <p>Seating arrangement data is not available or is in an unexpected format.</p>
-              )}
+    const csvContent = csvData.map(row => row.join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `seating_arrangement_${formData.classroomNumber}_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    window.URL.revokeObjectURL(url);
+    showNotification('CSV exported successfully!', 'success');
+  };
+
+  const renderSmartSeatingGrid = () => {
+    if (!response || !response.seatingArrangement) return null;
+
+    return (
+      <div className="smart-seating-grid">
+        <h5 className="mb-3">Smart Seating Arrangement</h5>
+        <div className="allocation-rules mb-3">
+          <h6>Allocation Rules:</h6>
+          <ul>
+            <li><strong>3-Seater Benches:</strong> {response.allocationRules['3-seater']}</li>
+            <li><strong>5-Seater Benches:</strong> {response.allocationRules['5-seater']}</li>
+          </ul>
+        </div>
+        
+        <div className="subject-stats mb-3">
+          <h6>Subject Statistics:</h6>
+          <div className="d-flex gap-2">
+            {Object.entries(response.subjectStatistics).map(([subject, count]) => (
+              <Badge key={subject} bg="info" className="px-3 py-2">
+                {subject}: {count} students
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        <div className="seating-grid">
+          {response.seatingArrangement.map((row, rowIndex) => (
+            <div key={rowIndex} className="seating-row mb-2">
+              <div className="d-flex gap-2">
+                {row.map((bench, colIndex) => (
+                  <div key={colIndex} className="bench-container">
+                    <div className="bench-header">
+                      <small className="text-muted">Bench {bench.benchNumber}</small>
+                    </div>
+                    <div className="bench-seats">
+                      <div className={`seat ${bench.left ? 'occupied' : 'empty'}`}>
+                        {bench.left ? (
+                          <div>
+                            <div className="student-name">{bench.left.studentName}</div>
+                            <div className="student-usn">{bench.left.usn}</div>
+                            <div className="student-subject">{bench.left.subjectCode}</div>
+                          </div>
+                        ) : (
+                          <span className="empty-text">Empty</span>
+                        )}
+                      </div>
+                      <div className={`seat center ${bench.center ? 'occupied' : 'empty'}`}>
+                        {bench.center ? (
+                          <div>
+                            <div className="student-name">{bench.center.studentName}</div>
+                            <div className="student-usn">{bench.center.usn}</div>
+                            <div className="student-subject">{bench.center.subjectCode}</div>
+                          </div>
+                        ) : (
+                          <span className="empty-text">Empty</span>
+                        )}
+                      </div>
+                      <div className={`seat ${bench.right ? 'occupied' : 'empty'}`}>
+                        {bench.right ? (
+                          <div>
+                            <div className="student-name">{bench.right.studentName}</div>
+                            <div className="student-usn">{bench.right.usn}</div>
+                            <div className="student-subject">{bench.right.subjectCode}</div>
+                          </div>
+                        ) : (
+                          <span className="empty-text">Empty</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          )}
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <Container fluid className="py-4">
+      <Row className="mb-3">
+        <Col>
+          <div className="d-flex justify-content-between align-items-center">
+            <h2 className="mb-0">
+              {examType === 'internal' ? 'Internal Exam' : 'Semester End Exam'} Smart Seating Management
+            </h2>
+            <ThemeToggle />
+          </div>
         </Col>
       </Row>
+
+      <Tabs activeKey={activeTab} onSelect={(k) => setActiveTab(k)} className="mb-4">
+        <Tab eventKey="form" title="📝 Smart Form">
+          <Card>
+            <Card.Body>
+              {error && <Alert variant="danger" dismissible onClose={() => setError('')}>{error}</Alert>}
+              {success && <Alert variant="success" dismissible onClose={() => setSuccess('')}>{success}</Alert>}
+              
+              <Form onSubmit={handleSubmit}>
+                <Row>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Classroom Number</Form.Label>
+                      <Form.Control
+                        type="text"
+                        name="classroomNumber"
+                        value={formData.classroomNumber}
+                        onChange={handleChange}
+                        required
+                        placeholder="Enter classroom number"
+                      />
+                    </Form.Group>
+                  </Col>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Seat Type</Form.Label>
+                      <Form.Select
+                        name="seatType"
+                        value={formData.seatType}
+                        onChange={handleChange}
+                        required
+                      >
+                        <option value="3-seater">3-Seater (Different Subjects)</option>
+                        <option value="5-seater">5-Seater (Same Subject)</option>
+                      </Form.Select>
+                      <Form.Text className="text-muted">
+                        {formData.seatType === '3-seater' 
+                          ? 'Allocates 2 students with different subject codes' 
+                          : 'Allocates 2 students with same subject code'}
+                      </Form.Text>
+                    </Form.Group>
+                  </Col>
+                </Row>
+
+                <Row>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Subject 1 (Primary)</Form.Label>
+                      <Form.Select
+                        name="subject1"
+                        value={formData.subject1}
+                        onChange={handleChange}
+                        required
+                      >
+                        <option value="">Select Subject</option>
+                        {subjects.map(subject => (
+                          <option key={subject.subject_code} value={subject.subject_code}>
+                            {subject.subject_code} - {subject.subject_name} ({subject.branch})
+                          </option>
+                        ))}
+                      </Form.Select>
+                    </Form.Group>
+                  </Col>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Subject 2 (Optional)</Form.Label>
+                      <Form.Select
+                        name="subject2"
+                        value={formData.subject2}
+                        onChange={handleChange}
+                      >
+                        <option value="">Select Subject (Optional)</option>
+                        {subjects.map(subject => (
+                          <option key={subject.subject_code} value={subject.subject_code}>
+                            {subject.subject_code} - {subject.subject_name} ({subject.branch})
+                          </option>
+                        ))}
+                      </Form.Select>
+                    </Form.Group>
+                  </Col>
+                </Row>
+
+                <Row>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Rows</Form.Label>
+                      <Form.Control
+                        type="number"
+                        name="rows"
+                        value={formData.rows}
+                        onChange={handleChange}
+                        required
+                        min="1"
+                        max="20"
+                        placeholder="Number of rows"
+                      />
+                    </Form.Group>
+                  </Col>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Columns</Form.Label>
+                      <Form.Control
+                        type="number"
+                        name="columns"
+                        value={formData.columns}
+                        onChange={handleChange}
+                        required
+                        min="1"
+                        max="10"
+                        placeholder="Number of columns"
+                      />
+                    </Form.Group>
+                  </Col>
+                </Row>
+
+                {formData.subject1 && students.length > 0 && (
+                  <Row className="mb-3">
+                    <Col>
+                      <Card className="bg-light">
+                        <Card.Body>
+                          <h6>Available Students for {formData.subject1}:</h6>
+                          <div className="d-flex flex-wrap gap-2">
+                            {students.slice(0, 10).map(student => (
+                              <Badge key={student.usn} bg="secondary">
+                                {student.usn} - {student.student_name}
+                              </Badge>
+                            ))}
+                            {students.length > 10 && (
+                              <Badge bg="info">+{students.length - 10} more</Badge>
+                            )}
+                          </div>
+                        </Card.Body>
+                      </Card>
+                    </Col>
+                  </Row>
+                )}
+
+                <div className="d-flex gap-2 justify-content-center">
+                  <Button 
+                    type="submit" 
+                    variant="primary" 
+                    disabled={loading}
+                    className="px-4"
+                  >
+                    {loading ? (
+                      <>
+                        <Spinner as="span" animation="border" size="sm" className="me-2" />
+                        Generating Smart Arrangement...
+                      </>
+                    ) : (
+                      'Generate Smart Seating Arrangement'
+                    )}
+                  </Button>
+                  
+                  <Button 
+                    variant="outline-secondary" 
+                    onClick={handleReset}
+                    className="px-4"
+                  >
+                    Reset Form
+                  </Button>
+                  
+                  {response && (
+                    <>
+                      <Button 
+                        onClick={handlePrintGrid} 
+                        variant="success"
+                        className="px-4"
+                      >
+                        Print Grid
+                      </Button>
+                      <Button 
+                        onClick={exportToCSV} 
+                        variant="info"
+                        className="px-4"
+                      >
+                        📊 Export CSV
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </Form>
+
+              {response && (
+                <div className="mt-4">
+                  {renderSmartSeatingGrid()}
+                </div>
+              )}
+            </Card.Body>
+          </Card>
+        </Tab>
+
+        <Tab eventKey="visual" title="🗺️ Visual Map">
+          <Card>
+            <Card.Body>
+              <InteractiveSeatingMap onSeatUpdate={handleSeatUpdate} />
+            </Card.Body>
+          </Card>
+        </Tab>
+
+        <Tab eventKey="stats" title="📊 Statistics">
+          <Card>
+            <Card.Body>
+              <DashboardStats />
+            </Card.Body>
+          </Card>
+        </Tab>
+      </Tabs>
+
+      <ToastNotification 
+        show={showToast}
+        message={toastMessage}
+        type={toastType}
+        onClose={() => setShowToast(false)}
+      />
     </Container>
   );
 };
